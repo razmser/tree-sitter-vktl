@@ -1,0 +1,74 @@
+=====================================
+Question mark parameter
+=====================================
+
+int#a8509bda ? = Int;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (parameters
+      (parameter))
+    (result_type (type_name))))
+
+=====================================
+Hash with bracket expression
+=====================================
+
+vector#1cb5c415 {t:Type} # [t] = Vector t;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (generic_params
+      (generic_param
+        (identifier)))
+    (parameters
+      (bracket_expression
+        (type_expr (type_name))))
+    (result_type (type_name) (identifier))))
+
+=====================================
+Multiple generic params
+=====================================
+
+tuple#9770768a {t:Type} {n:#} [t] = Tuple t n;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (generic_params
+      (generic_param
+        (identifier)))
+    (generic_params
+      (generic_param
+        (identifier)))
+    (parameters
+      (bracket_expression
+        (type_expr (type_name))))
+    (result_type (type_name) (identifier) (identifier))))
+
+=====================================
+No constructor with parameters
+=====================================
+
+true = True;
+
+---
+
+(source_file
+  (declaration
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (builtin_type))))
+    (result_type (builtin_type)))) 

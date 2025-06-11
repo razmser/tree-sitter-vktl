@@ -1,0 +1,87 @@
+=====================================
+Types section
+=====================================
+
+---types---
+
+point x:int y:int = Point;
+rectangle a:point b:point = Rectangle;
+
+---
+
+(source_file
+  (section_types)
+  (declaration
+    (constructor_name)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type))))
+    (result_type (type_name)))
+  (declaration
+    (constructor_name)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (type_name)))
+      (parameter
+        (identifier)
+        (type_expr (type_name))))
+    (result_type (type_name))))
+
+=====================================
+Functions section
+=====================================
+
+---functions---
+
+@readwrite getConfig#4285ff57 = String;
+
+---
+
+(source_file
+  (section_functions)
+  (declaration
+    (annotation)
+    (constructor_name)
+    (magic)
+    (result_type (type_name))))
+
+=====================================
+Complete TL file
+=====================================
+
+---types---
+
+resultOk#d0fa5d20 = Result; 
+resultError#dd4526fd code:int = Result;
+
+---functions---
+
+@read getResult#12345678 = Result;
+
+---
+
+(source_file
+  (section_types)
+  (declaration
+    (constructor_name)
+    (magic)
+    (result_type (type_name)))
+  (declaration
+    (constructor_name)
+    (magic)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (builtin_type))))
+    (result_type (type_name)))
+  (section_functions)
+  (declaration
+    (annotation)
+    (constructor_name)
+    (magic)
+    (result_type (type_name)))) 

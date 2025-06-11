@@ -1,0 +1,149 @@
+=====================================
+Field masks
+=====================================
+
+multi_value#0c803e06 {fields_mask:#}
+    counter: fields_mask.0?double
+    value_set: fields_mask.2?true
+    = MultiValue fields_mask;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (generic_params
+      (generic_param
+        (identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (field_mask_condition
+          (identifier)
+          (number))
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (field_mask_condition
+          (identifier)
+          (number))
+        (type_expr (builtin_type))))
+    (result_type (type_name) (identifier))))
+
+=====================================
+Vector with bare types
+=====================================
+
+sourceBucket#3af6e822 
+    metrics: (vector (multi_item))
+    sample_factors: %(Vector statshouse.sample_factor)
+    = SourceBucket;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr
+          (parenthesized_type
+            (type_expr
+              (vector_type
+                (type_expr
+                  (parenthesized_type
+                    (type_expr (type_name)))))))))
+      (parameter
+        (identifier)
+        (type_expr
+          (bare_type
+            (parenthesized_type
+              (type_expr
+                (vector_type
+                  (type_expr (type_name)))))))))
+    (result_type (type_name))))
+
+=====================================
+Complex function with all features
+=====================================
+
+@readwrite sendSourceBucket#44575940
+    fields_mask:#
+    header: (commonProxyHeader fields_mask)
+    time:#
+    historic:fields_mask.0?true
+    compressed_data:string
+    = String;
+
+---
+
+(source_file
+  (declaration
+    (annotation)
+    (constructor_name)
+    (magic)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (type_name)))
+      (parameter
+        (identifier)
+        (type_expr
+          (parenthesized_type
+            (type_expr
+              (generic_type_application
+                (type_expr (type_name))
+                (type_expr (type_name)))))))
+      (parameter
+        (identifier)
+        (type_expr (type_name)))
+      (parameter
+        (identifier)
+        (field_mask_condition
+          (identifier)
+          (number))
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type))))
+    (result_type (type_name))))
+
+=====================================
+Comments
+=====================================
+
+// Line comment
+point x:int y:int = Point; // Another comment
+
+/* Block comment */
+rectangle a:point b:point = Rectangle;
+
+---
+
+(source_file
+  (line_comment)
+  (declaration
+    (constructor_name)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type))))
+    (result_type (type_name)))
+  (line_comment)
+  (block_comment)
+  (declaration
+    (constructor_name)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (type_name)))
+      (parameter
+        (identifier)
+        (type_expr (type_name))))
+    (result_type (type_name)))) 

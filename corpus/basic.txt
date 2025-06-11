@@ -1,0 +1,108 @@
+=====================================
+Basic combinator
+=====================================
+
+point x:int y:int = Point;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type))))
+    (result_type (type_name))))
+
+=====================================
+Combinator with magic
+=====================================
+
+point#e3fe70f4 x:int y:int = Point;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type))))
+    (result_type (type_name))))
+
+=====================================
+Built-in type wrappers
+=====================================
+
+int#a8509bda ? = Int;
+string#b5286e24 ? = String;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (result_type (type_name)))
+  (declaration
+    (constructor_name)
+    (magic)
+    (result_type (type_name))))
+
+=====================================
+Vector type
+=====================================
+
+vector#1cb5c415 {t:Type} # [t] = Vector t;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (generic_params
+      (generic_param
+        (identifier)))
+    (result_type (type_name) (identifier))))
+
+=====================================
+Dictionary type
+=====================================
+
+dictionary#1f4c618f {t:Type} %(Vector %(DictionaryField t)) = Dictionary t;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (generic_params
+      (generic_param
+        (identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr
+          (bare_type
+            (parenthesized_type
+              (type_expr
+                (vector_type
+                  (type_expr
+                    (bare_type
+                      (parenthesized_type
+                        (type_expr
+                          (generic_type_application
+                            (type_expr (type_name))
+                            (type_expr (type_name))))))))))))))
+    (result_type (type_name) (identifier)))) 

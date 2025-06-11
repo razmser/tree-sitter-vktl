@@ -1,0 +1,98 @@
+=====================================
+Multiline parameters
+=====================================
+
+statshouseApi.tagValue#43eeb763 fields_mask:#
+    in: Bool
+    value: string
+    flag: statshouseApi.Flag
+    = statshouseApi.TagValue;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (type_name)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (type_name))))
+    (result_type (type_name))))
+
+=====================================
+Generic param in result type
+=====================================
+
+statshouseApi.seriesMeta#5c2bf286 {query_fields_mask:#} fields_mask:#
+    time_shift: long
+    tags: %(Dictionary string)
+    = statshouseApi.SeriesMeta query_fields_mask;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (generic_params
+      (generic_param
+        (identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (type_name)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr
+          (bare_type
+            (parenthesized_type
+              (type_expr
+                (dictionary_type
+                  (type_expr (builtin_type)))))))))
+    (result_type (type_name) (identifier))))
+
+=====================================
+Field mask with conditional fields
+=====================================
+
+multi_value#0c803e06 {fields_mask:#}
+    counter: fields_mask.0?double
+    value_set: fields_mask.2?true
+    = MultiValue fields_mask;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (generic_params
+      (generic_param
+        (identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (field_mask_condition
+          (identifier)
+          (number))
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (field_mask_condition
+          (identifier)
+          (number))
+        (type_expr (builtin_type))))
+    (result_type (type_name) (identifier)))) 

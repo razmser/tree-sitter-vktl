@@ -1,0 +1,140 @@
+=====================================
+StatsHouse API function
+=====================================
+
+statshouseApi.fnCount#89689775 = statshouseApi.Function;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (result_type (type_name))))
+
+=====================================
+Complex type with field mask
+=====================================
+
+statshouseApi.tagValue#43eeb763 fields_mask:#
+    in: Bool
+    value: string
+    flag: statshouseApi.Flag
+    = statshouseApi.TagValue;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (type_name)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (type_name))))
+    (result_type (type_name))))
+
+=====================================
+Query with bare vector types
+=====================================
+
+statshouseApi.query#c9951bb9 fields_mask:#
+    version: int
+    top_n: int
+    group_by: %(Vector string)
+    filter: %(Vector %(statshouseApi.Filter))
+    = statshouseApi.Query;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (magic)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (type_name)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr
+          (bare_type
+            (parenthesized_type
+              (type_expr
+                (vector_type
+                  (type_expr (builtin_type))))))))
+      (parameter
+        (identifier)
+        (type_expr
+          (bare_type
+            (parenthesized_type
+              (type_expr
+                (vector_type
+                  (type_expr
+                    (bare_type
+                      (parenthesized_type
+                        (type_expr (type_name)))))))))))
+    (result_type (type_name))))
+
+=====================================
+Dictionary field generic
+=====================================
+
+dictionaryField {t:Type} key:string value:t = DictionaryField t;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (generic_params
+      (generic_param
+        (identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (builtin_type)))
+      (parameter
+        (identifier)
+        (type_expr (type_name))))
+    (result_type (type_name) (identifier))))
+
+=====================================
+Pair generic type
+=====================================
+
+pair {X:Type} {Y:Type} a:X b:Y = Pair X Y;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (generic_params
+      (generic_param
+        (identifier))
+      (generic_param
+        (identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (type_name)))
+      (parameter
+        (identifier)
+        (type_expr (type_name))))
+    (result_type (type_name) (identifier) (identifier)))) 
