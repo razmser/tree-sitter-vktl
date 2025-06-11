@@ -5,9 +5,12 @@
       "camelcase": "VKTL",
       "scope": "source.vktl",
       "file-types": [
-        ".tl"
+        "tl"
       ],
-      "injection-regex": "^vktl$"
+      "injection-regex": "^vktl$",
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "injections": "queries/injections.scm"
     }
   ],
   "metadata": {
