@@ -1,0 +1,45 @@
+==================
+Simple types
+==================
+
+---types---
+point x:int y:int = Point;
+
+---functions---
+@read getWeights user_id:int count:int = (Vector int);
+
+---types---
+user {fields_mask:#} id:int name:string height:fields_mask.0?int = User fields_mask;
+
+==================
+Real-world sample header
+==================
+
+---types---
+statshouseApi.fnCount#89689775 = statshouseApi.Function;
+
+==================
+Full example (excerpt)
+==================
+
+---types---
+statshouseApi.query#c9951bb9 fields_mask:#
+    version: int
+    top_n: int
+    metric_name: string
+    time_from: long
+    time_to: long
+    interval: string
+    function: statshouseApi.Function
+    group_by: %(Vector string)
+    filter: %(Vector %(statshouseApi.Filter))
+    time_shift: %(Vector long)
+    promql: fields_mask.0?string
+    what: fields_mask.1?%(Vector statshouseApi.Function)
+    excess_points_flag: fields_mask.2?true
+    widthAgg: fields_mask.3?string
+    name_flag: fields_mask.4?true
+    color_flag: fields_mask.5?true
+    total_flag: fields_mask.6?true
+    max_host_flag: fields_mask.7?true
+    = statshouseApi.Query;
