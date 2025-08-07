@@ -50,6 +50,12 @@
   ":"
   ("#" @type.builtin))
 
+; Hash type in regular parameters
+(parameter
+  (identifier) @variable.parameter
+  ":"
+  (type_expr "#" @type.builtin))
+
 ; Vector/Dictionary type keywords
 "Vector" @type.builtin
 "vector" @type.builtin
@@ -72,4 +78,17 @@
 ; Result type identifiers in function results
 (result_type
   (type_name) @type
-  (identifier) @variable.parameter) 
+  (identifier) @variable.parameter)
+
+; Numbers in field mask conditions are captured as part of field_mask_condition
+
+; Improve generic type application highlighting
+(generic_type_application
+  (type_expr (type_name) @type))
+
+; Highlight namespace-separated type names differently
+(type_name) @type
+(constructor_name) @function
+
+; Anonymous parameters (legacy syntax)
+(parameter "?" @punctuation.special) 

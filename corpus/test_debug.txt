@@ -1,0 +1,16 @@
+=====================================
+Simple parameter test
+=====================================
+
+point x:int = Point;
+
+---
+
+(source_file
+  (declaration
+    (constructor_name)
+    (parameters
+      (parameter
+        (identifier)
+        (type_expr (builtin_type))))
+    (result_type (type_name))))

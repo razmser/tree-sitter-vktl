@@ -50,7 +50,8 @@ The syntax highlighting includes:
 - **Section headers**: `---types---` and `---functions---`
 - **Annotations**: `@readwrite`, `@read`, `@write`
 - **Constructor names**: Function and type definitions
-- **Magic numbers**: Hex constants with `#` prefix
+- **Magic numbers**: Hex constants with `#` prefix (e.g., `#75a7f68e`)
+- **Hash type**: Standalone `#` as type alias for int (e.g., `fields_mask:#`)
 - **Built-in types**: `int`, `long`, `double`, `float`, `string`, `Bool`, `True`, `true`
 - **Type names**: Custom type identifiers
 - **Parameters**: Function/type parameters
@@ -74,8 +75,12 @@ vector#1cb5c415 {t:Type} # [t] = Vector t;
 
 ---functions---
 
-// Function with annotation
-@readwrite getConfig#4285ff57 = String;
+// Function with annotation and hash type
+@readwrite statshouse.getTagMappingBootstrap#75a7f68e
+    fields_mask:#
+    header: (statshouse.commonProxyHeader fields_mask)
+     = statshouse.GetTagMappingBootstrapResult;
+
 @read getValue#12345678 = Int;
 ```
 

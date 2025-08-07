@@ -12,6 +12,7 @@ module.exports = grammar({
 
   conflicts: $ => [
     [$.generic_type_application, $.parenthesized_type],
+    [$.bracket_expression, $.type_expr],
   ],
 
   extras: $ => [
@@ -38,7 +39,7 @@ module.exports = grammar({
     // Main declaration rule (combines combinator and function)
     declaration: $ => seq(
       optional($.annotation),
-      optional($.constructor_name),
+      $.constructor_name,
       optional($.magic),
       repeat($.generic_params),
       optional($.parameters),
@@ -70,17 +71,17 @@ module.exports = grammar({
     generic_param: $ => seq(
       $.identifier,
       ':',
-      choice('Type', '#', $.type_expr)
+      choice('Type', '#')
     ),
 
-    // Parameters
+    // Parameters - fixed to properly handle identifier:type pattern
     parameters: $ => repeat1(choice($.parameter, $.bracket_expression)),
 
     parameter: $ => choice(
       '?',
       seq(
         $.identifier,
-        ':',
+        token(':'),  // Make colon a token to avoid conflicts
         optional($.field_mask_condition),
         $.type_expr
       )
@@ -106,6 +107,7 @@ module.exports = grammar({
     type_expr: $ => choice(
       $.builtin_type,
       $.type_name,
+      '#',
       $.bare_type,
       $.vector_type,
       $.dictionary_type,
